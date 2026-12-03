@@ -1014,3 +1014,280 @@
   margin: 0 auto 28px;
   line-height: 1.6;
 }
+
+/* =========================================================
+   Capacidades (chips "Precisa de:"), Geração, Ranking,
+   Comparações e Dashboard
+   ========================================================= */
+
+.cabecalho-secao h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  margin: 10px 0 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.pagina {
+  padding: 36px 0 72px;
+  min-height: 60vh;
+}
+
+.chips-cap {
+  margin-top: 12px;
+}
+.chips-rotulo {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+  align-self: center;
+  margin-right: 2px;
+}
+
+.grupo-geracao {
+  margin-top: 28px;
+}
+.grupo-geracao h3 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.grupo-geracao-desc {
+  font-size: 0.88rem;
+  color: var(--muted-foreground);
+  margin-bottom: 14px;
+}
+.cartao-geracao {
+  cursor: default;
+}
+.cm-spec-largo {
+  grid-column: span 2;
+}
+.cartao-geracao .cm-link {
+  color: var(--color-ciano);
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.cartao-geracao .cm-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== Ranking ===== */
+.tabela-envolve {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.tabela-ranking {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.tabela-ranking th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted-foreground);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.tabela-ranking td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.tabela-ranking tbody tr:last-child td {
+  border-bottom: none;
+}
+.tabela-ranking tbody tr:hover {
+  background: rgba(103, 216, 232, 0.05);
+}
+.tabela-ranking .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.posicao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(103, 216, 232, 0.12);
+  color: var(--color-ciano);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.posicao.destaque {
+  background: rgba(255, 198, 110, 0.18);
+  color: var(--color-gold);
+}
+.posicao-autor {
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+}
+.nota-metodologia {
+  margin-top: 22px;
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+  max-width: 72ch;
+  line-height: 1.6;
+}
+
+/* ===== Comparações ===== */
+.comparacao {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  margin-bottom: 26px;
+}
+.comparacao h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  font-weight: 500;
+  margin: 0 0 16px;
+}
+.comparacao-par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.veredito {
+  margin-top: 16px;
+  border-left: 3px solid var(--color-gold);
+  background: rgba(255, 198, 110, 0.07);
+  padding: 14px 16px;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  line-height: 1.65;
+  font-size: 0.92rem;
+}
+.veredito strong {
+  color: var(--color-gold);
+}
+
+/* ===== Dashboard ===== */
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+.dash-stat {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.dash-stat strong {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 500;
+  color: var(--color-gold);
+  line-height: 1;
+}
+.dash-stat span {
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+}
+.dash-colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+.dash-painel {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.dash-painel h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted-foreground);
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+.dash-barra-linha {
+  display: grid;
+  grid-template-columns: 130px 1fr 34px;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.85rem;
+  margin-bottom: 9px;
+}
+.dash-barra-linha > span {
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dash-barra-linha > strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ciano);
+}
+.dash-barra {
+  background: rgba(103, 216, 232, 0.1);
+  border-radius: 999px;
+  height: 9px;
+  overflow: hidden;
+}
+.dash-barra > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-ciano), var(--color-gold));
+  border-radius: 999px;
+}
+.dash-nota {
+  font-size: 0.78rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  margin: 10px 0 0;
+}
+.dash-topo-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 8px 20px;
+}
+.dash-topo-lista li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.dash-topo-score {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .comparacao-par {
+    grid-template-columns: 1fr;
+  }
+  .dash-barra-linha {
+    grid-template-columns: 100px 1fr 30px;
+  }
+}

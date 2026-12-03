@@ -11,7 +11,16 @@
 import type { Modelo } from "./models";
 
 export type CapacidadeId =
-  "texto" | "visao" | "video" | "audio" | "codigo" | "raciocinio" | "agente";
+  | "texto"
+  | "visao"
+  | "video"
+  | "audio"
+  | "codigo"
+  | "raciocinio"
+  | "agente"
+  | "gera-imagem"
+  | "gera-video"
+  | "gera-audio";
 
 export interface CapacidadeInfo {
   id: CapacidadeId;
@@ -74,10 +83,31 @@ export const CAPACIDADES: Record<CapacidadeId, CapacidadeInfo> = {
     corTexto: "#831843",
     detalhe: "Chamada de ferramentas e uso em agentes",
   },
+  "gera-imagem": {
+    id: "gera-imagem",
+    nome: "Gera imagem",
+    fundo: "#0e7490",
+    corTexto: "#ecfeff",
+    detalhe: "Modelo de geração de imagens",
+  },
+  "gera-video": {
+    id: "gera-video",
+    nome: "Gera vídeo",
+    fundo: "#6d28d9",
+    corTexto: "#f5f3ff",
+    detalhe: "Modelo de geração de vídeos",
+  },
+  "gera-audio": {
+    id: "gera-audio",
+    nome: "Áudio",
+    fundo: "#b45309",
+    corTexto: "#fffbeb",
+    detalhe: "Síntese ou transcrição de áudio",
+  },
 };
 
-/** Ordem de exibição das tags */
-const ORDEM: CapacidadeId[] = [
+/** Ordem de exibição das tags (capacidades dos LLMs do catálogo) */
+export const CAPACIDADE_IDS: CapacidadeId[] = [
   "texto",
   "visao",
   "video",
@@ -127,5 +157,5 @@ export function capacidadesDo(modelo: Modelo): CapacidadeId[] {
     caps.add("agente");
   }
 
-  return ORDEM.filter((id) => caps.has(id));
+  return CAPACIDADE_IDS.filter((id) => caps.has(id));
 }

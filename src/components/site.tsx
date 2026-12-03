@@ -43,8 +43,10 @@ export function Header() {
         <Logo />
         <nav className="desktop-nav" aria-label="Navegação principal">
           <a href="/#explorar">Explorar modelos</a>
-          <a href="/#categorias">Categorias</a>
-          <a href="/#como-funciona">Como funciona</a>
+          <a href="/#geracao">Geração</a>
+          <a href="/ranking">Ranking</a>
+          <a href="/comparacoes">Comparações</a>
+          <a href="/dashboard">Dashboard</a>
           <a href="/#sobre">Sobre o Farol</a>
         </nav>
         <a className="header-cta" href="/#explorar">
@@ -65,7 +67,10 @@ export function Footer() {
         <div>
           <strong>Explore</strong>
           <a href="/#explorar">Catálogo de modelos</a>
-          <a href="/#categorias">Categorias</a>
+          <a href="/#geracao">Geração (imagem/vídeo/áudio)</a>
+          <a href="/ranking">Ranking UGI</a>
+          <a href="/comparacoes">Comparações</a>
+          <a href="/dashboard">Dashboard</a>
         </div>
         <div>
           <strong>Sobre o projeto</strong>

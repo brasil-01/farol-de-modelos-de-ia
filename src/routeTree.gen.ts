@@ -10,11 +10,29 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ComparacoesRouteImport } from './routes/comparacoes'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as ModelosSlugRouteImport } from './routes/modelos.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComparacoesRoute = ComparacoesRouteImport.update({
+  id: '/comparacoes',
+  path: '/comparacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RankingRoute = RankingRouteImport.update({
+  id: '/ranking',
+  path: '/ranking',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ModelosSlugRoute = ModelosSlugRouteImport.update({
@@ -25,27 +43,45 @@ const ModelosSlugRoute = ModelosSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/comparacoes': typeof ComparacoesRoute
+  '/dashboard': typeof DashboardRoute
+  '/ranking': typeof RankingRoute
   '/modelos/$slug': typeof ModelosSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/comparacoes': typeof ComparacoesRoute
+  '/dashboard': typeof DashboardRoute
+  '/ranking': typeof RankingRoute
   '/modelos/$slug': typeof ModelosSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/comparacoes': typeof ComparacoesRoute
+  '/dashboard': typeof DashboardRoute
+  '/ranking': typeof RankingRoute
   '/modelos/$slug': typeof ModelosSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/modelos/$slug'
+  fullPaths: '/' | '/comparacoes' | '/dashboard' | '/ranking' | '/modelos/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/modelos/$slug'
-  id: '__root__' | '/' | '/modelos/$slug'
+  to: '/' | '/comparacoes' | '/dashboard' | '/ranking' | '/modelos/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/comparacoes'
+    | '/dashboard'
+    | '/ranking'
+    | '/modelos/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ComparacoesRoute: typeof ComparacoesRoute
+  DashboardRoute: typeof DashboardRoute
+  RankingRoute: typeof RankingRoute
   ModelosSlugRoute: typeof ModelosSlugRoute
 }
 
@@ -56,6 +92,27 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comparacoes': {
+      id: '/comparacoes'
+      path: '/comparacoes'
+      fullPath: '/comparacoes'
+      preLoaderRoute: typeof ComparacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ranking': {
+      id: '/ranking'
+      path: '/ranking'
+      fullPath: '/ranking'
+      preLoaderRoute: typeof RankingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/modelos/$slug': {
@@ -70,6 +127,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ComparacoesRoute: ComparacoesRoute,
+  DashboardRoute: DashboardRoute,
+  RankingRoute: RankingRoute,
   ModelosSlugRoute: ModelosSlugRoute,
 }
 export const routeTree = rootRouteImport

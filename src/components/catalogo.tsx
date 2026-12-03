@@ -4,6 +4,7 @@ import {
   Brain,
   Code2,
   Eye,
+  ExternalLink,
   Feather,
   Languages,
   MessageSquare,
@@ -13,6 +14,17 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import {
+  CAPACIDADE_IDS,
+  CAPACIDADES,
+  capacidadesDo,
+  type CapacidadeId,
+} from "@/lib/capacidades";
+import {
+  TIPOS_GERACAO,
+  geracaoDaTipo,
+  type ModeloGeracao,
+} from "@/lib/geracao";
 import {
   categorias,
   modelos,
@@ -43,23 +55,77 @@ export function IconeCategoria({
   return <Icone size={size} aria-hidden />;
 }
 
+function CardGeracao({ g }: { g: ModeloGeracao }) {
+  const capId =
+    g.tipo === "imagem"
+      ? "gera-imagem"
+      : g.tipo === "video"
+        ? "gera-video"
+        : "gera-audio";
+  const info = CAPACIDADES[capId];
+  return (
+    <div className="cartao-modelo cartao-geracao">
+      <div>
+        <div className="cm-nome">{g.nome}</div>
+        <div className="cm-autor">
+          {g.autor} · {g.lancamento}
+        </div>
+      </div>
+      <div className="cap-tags">
+        <span
+          className="badge-cap"
+          style={{ background: info.fundo, color: info.corTexto }}
+          title={info.detalhe}
+        >
+          {info.nome}
+        </span>
+        <span className="badge-cat" title={g.licenca}>
+          {g.licenca.split(" (")[0]}
+        </span>
+      </div>
+      <div className="cm-specs">
+        <div className="cm-spec">
+          <span>Memória</span>
+          <strong>≈ {g.memoriaEstimadaGb} GB</strong>
+        </div>
+        <div className="cm-spec cm-spec-largo">
+          <span>Execução</span>
+          <strong>{g.execucao}</strong>
+        </div>
+      </div>
+      <p className="cm-resumo">{g.resumo}</p>
+      <a
+        className="cm-link"
+        href={g.fonte}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Ficha no Hugging Face <ExternalLink size={13} aria-hidden />
+      </a>
+    </div>
+  );
+}
+
 export function Catalogo() {
   const [busca, setBusca] = useState("");
   const [ativa, setAtiva] = useState<CategoriaId | "todas">("todas");
+  const [capacidade, setCapacidade] = useState<CapacidadeId | "todas">("todas");
 
   const filtrados = useMemo(() => {
     const q = busca.trim().toLowerCase();
     return modelos.filter((m) => {
       const okCategoria = ativa === "todas" || m.categorias.includes(ativa);
+      const okCapacidade =
+        capacidade === "todas" || capacidadesDo(m).includes(capacidade);
       const okBusca =
         !q ||
         [m.nome, m.autor, m.resumo, m.parametros, m.licenca]
           .join(" ")
           .toLowerCase()
           .includes(q);
-      return okCategoria && okBusca;
+      return okCategoria && okCapacidade && okBusca;
     });
-  }, [busca, ativa]);
+  }, [busca, ativa, capacidade]);
 
   return (
     <>
@@ -126,6 +192,38 @@ export function Catalogo() {
             ))}
           </div>
 
+          <div
+            className="chips chips-cap"
+            role="group"
+            aria-label="Filtrar por capacidade"
+          >
+            <span className="chips-rotulo">Precisa de:</span>
+            <button
+              type="button"
+              className="chip"
+              data-ativa={capacidade === "todas"}
+              onClick={() => setCapacidade("todas")}
+            >
+              Tudo
+            </button>
+            {CAPACIDADE_IDS.map((id) => (
+              <button
+                key={id}
+                type="button"
+                className="chip"
+                data-ativa={capacidade === id}
+                onClick={() => setCapacidade(capacidade === id ? "todas" : id)}
+                title={CAPACIDADES[id].detalhe}
+              >
+                {CAPACIDADES[id].nome}{" "}
+                <span className="contador">
+                  ({modelos.filter((m) => capacidadesDo(m).includes(id)).length}
+                  )
+                </span>
+              </button>
+            ))}
+          </div>
+
           <p className="contagem-resultados">
             {filtrados.length === modelos.length
               ? `${modelos.length} modelos no catálogo`
@@ -143,6 +241,35 @@ export function Catalogo() {
               ))}
             </div>
           )}
+        </div>
+      </section>
+
+      <section id="geracao" className="secao">
+        <div className="wrap">
+          <div className="cabecalho-secao">
+            <p className="eyebrow">Geração</p>
+            <h2>Modelos que criam imagem, vídeo e áudio</h2>
+            <p>
+              Descobertos no Hugging Face pela pipeline oficial e com licença
+              verificada. Diferente das fichas Ollama, esses rodam por ComfyUI,
+              diffusers ou repositórios oficiais — a ficha completa está no HF.
+            </p>
+          </div>
+
+          {TIPOS_GERACAO.map((t) => (
+            <div key={t.id} className="grupo-geracao">
+              <h3>
+                {t.nome}{" "}
+                <span className="contador">({geracaoDaTipo(t.id).length})</span>
+              </h3>
+              <p className="grupo-geracao-desc">{t.descricao}</p>
+              <div className="grade-modelos">
+                {geracaoDaTipo(t.id).map((g) => (
+                  <CardGeracao key={g.slug} g={g} />
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
