@@ -26,6 +26,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { ModelCard } from "./model-card";
+import { CapacidadeTags } from "./capacidade-tags";
 
 function CopiarComando({ comando }: { comando: string }) {
   const [copiado, setCopiado] = useState(false);
@@ -97,6 +98,10 @@ export function Ficha({ modelo }: { modelo: Modelo }) {
                 {nomeCategoria(c)}
               </span>
             ))}
+          </div>
+          <div className="ficha-capacidades">
+            <span className="cap-titulo">Capacidades</span>
+            <CapacidadeTags modelo={modelo} />
           </div>
           <h1>{modelo.nome}</h1>
           <p className="ficha-meta">

@@ -1,5 +1,6 @@
 import { ArrowRight, Cpu, Gauge, MemoryStick } from "lucide-react";
 import { nomeCategoria, type Modelo } from "@/lib/models";
+import { CapacidadeTags } from "./capacidade-tags";
 
 export function ModelCard({ modelo }: { modelo: Modelo }) {
   return (
@@ -20,6 +21,7 @@ export function ModelCard({ modelo }: { modelo: Modelo }) {
           </span>
         ))}
       </div>
+      <CapacidadeTags modelo={modelo} ocultar={["texto"]} />
       <div className="cm-specs">
         <div className="cm-spec">
           <span>

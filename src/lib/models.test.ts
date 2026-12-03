@@ -10,6 +10,7 @@ import {
   obterModelo,
   type CategoriaId,
 } from "./models";
+import { CAPACIDADES, capacidadesDo } from "./capacidades";
 
 describe("catálogo de modelos", () => {
   it("tem slugs únicos e amigáveis para URL", () => {
@@ -98,5 +99,41 @@ describe("catálogo de modelos", () => {
       if (/16 mil/.test(m.contexto)) compactosComContextoLongo.push(m.slug);
     }
     expect(compactosComContextoLongo).toEqual([]);
+  });
+});
+
+describe("capacidades (tags coloridas)", () => {
+  it("todo modelo tem ao menos Texto e só usa ids conhecidos", () => {
+    for (const m of modelos) {
+      const caps = capacidadesDo(m);
+      expect(caps.length, m.slug).toBeGreaterThanOrEqual(1);
+      expect(caps, m.slug).toContain("texto");
+      for (const c of caps) {
+        expect(CAPACIDADES[c], `${m.slug}: ${c}`).toBeDefined();
+        expect(CAPACIDADES[c].fundo).toMatch(/^#/);
+        expect(CAPACIDADES[c].corTexto).toMatch(/^#/);
+      }
+    }
+  });
+
+  it("reflete sinais conhecidos de visão, áudio, código e agente", () => {
+    const obter = (slug: string) => {
+      const m = obterModelo(slug);
+      if (!m) throw new Error(`ficha ausente: ${slug}`);
+      return m;
+    };
+
+    const visao = capacidadesDo(obter("qwen2-5-vl-7b"));
+    expect(visao).toEqual(expect.arrayContaining(["visao", "video", "codigo"]));
+
+    expect(capacidadesDo(obter("gemma3n-e4b"))).toContain("audio");
+
+    const agente = capacidadesDo(obter("devstral-small"));
+    expect(agente).toEqual(expect.arrayContaining(["codigo", "agente"]));
+
+    const simples = capacidadesDo(obter("llama-3-1-8b"));
+    expect(simples).not.toContain("visao");
+    expect(simples).not.toContain("video");
+    expect(simples).not.toContain("audio");
   });
 });

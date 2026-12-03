@@ -577,6 +577,34 @@
   color: var(--color-gold);
   background: rgba(255, 198, 110, 0.08);
 }
+/* Tags de capacidade — cor própria por item (texto, visão, vídeo…) */
+.ficha-capacidades {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.cap-titulo {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  opacity: 0.6;
+}
+.cap-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.badge-cap {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  line-height: 1.25;
+}
 .cm-specs {
   display: grid;
   grid-template-columns: 1.2fr 1fr 0.8fr;
